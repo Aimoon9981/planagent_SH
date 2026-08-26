@@ -1,4 +1,6 @@
 import argparse
+import json
+from datetime import datetime
 from pathlib import Path
 
 from app.config import settings
@@ -24,11 +26,30 @@ def get_topic(topic: str | None) -> str:
         print("아이디어를 한 줄 이상 입력해야 합니다.")
 
 
+def save_execution_log(user_topic: str, prompt: str, result_text: str) -> Path:
+    """실행 프롬프트 및 응답 이력을 .json 로그 파일로 자동 저장"""
+    log_dir = Path("logs")
+    log_dir.mkdir(parents=True, exist_ok=True)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_file = log_dir / f"execution_log_{timestamp}.json"
+
+    log_data = {
+        "timestamp": datetime.now().isoformat(),
+        "topic": user_topic,
+        "input_prompt": prompt,
+        "output_result": result_text,
+    }
+
+    log_file.write_text(json.dumps(log_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return log_file
+
+
 def main() -> None:
     args = parse_args()
     user_topic = get_topic(args.topic)
-    
-    # 1. 프롬프트 단에서 한국어 출력을 3중으로 강제하는 규칙 주입
+
+    # 1. 프롬프트 제약 조건 설정
     korean_strictly_prompt = (
         f"{user_topic}\n\n"
         f"[제약 조건 - 매우 중요]\n"
@@ -46,20 +67,22 @@ def main() -> None:
     print("=" * 60)
     print("기획서를 생성하는 중입니다...")
 
-    # 2. 강력해진 주제 프롬프트 전달
+    # 2. Crew 실행
     result = build_crew(korean_strictly_prompt).kickoff()
     result_text = str(getattr(result, "raw", result))
 
-    # 3. 중국어 포함 여부 검사 및 자동 한국어 재번역 후처리
-    translated_text = translate_if_needed(result_text, llm)
-    if translated_text != result_text:
-        print("\n[알림] 결과물에 중국어/타 언어가 감지되어 한국어로 보정 완료했습니다.")
-    
-    result_text = translated_text
+    # 3. 한자가 남은 경우 최종 결과를 번역
+    result_text = translate_if_needed(result_text, llm)
+
+    # 4. 최종 기획서 Markdown 파일 저장
     output_path.write_text(result_text, encoding="utf-8")
-    
+
+    # 5. 실행 로그 JSON 파일 자동 저장
+    log_file_path = save_execution_log(user_topic, korean_strictly_prompt, result_text)
+
     print("=" * 60)
     print(f"작성 완료: {output_path}")
+    print(f"실행 로그 저장 완료: {log_file_path}")
     print("=" * 60)
     print(result_text)
 
