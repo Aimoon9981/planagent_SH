@@ -49,6 +49,11 @@ def main() -> None:
     args = parse_args()
     user_topic = get_topic(args.topic)
 
+    try:
+        settings.validate_furiosa_credentials()
+    except ValueError as error:
+        raise SystemExit(f"설정 오류: {error}") from error
+
     # 1. 프롬프트 제약 조건 설정
     korean_strictly_prompt = (
         f"{user_topic}\n\n"

@@ -50,8 +50,9 @@ CRITIC_SYSTEM_PROMPT = (
 
 # 2. LLM 초기화
 llm = LLM(
-    model=settings.model,
-    base_url=settings.ollama_base_url,
+    model=settings.planagent_model,
+    base_url=settings.furiosa_base_url,
+    api_key=settings.furiosa_api_key,
 )
 
 
