@@ -45,6 +45,35 @@ def save_execution_log(user_topic: str, prompt: str, result_text: str) -> Path:
     return log_file
 
 
+def get_task_output(task_output: object) -> str:
+    return str(getattr(task_output, "raw", task_output)).strip()
+
+
+def compose_final_document(topic: str, task_outputs: list[object]) -> str:
+    if len(task_outputs) < 4:
+        raise ValueError("Market, Strategy, UX, Product Task 결과가 모두 필요합니다.")
+
+    sections = [
+        ("1. 시장 및 거시환경 분석", task_outputs[0]),
+        ("2. 비즈니스 모델 및 전략", task_outputs[1]),
+        ("3. 타깃 페르소나 및 UX", task_outputs[2]),
+        ("4. 최종 PRD 및 User Story", task_outputs[3]),
+    ]
+    document = [
+        "# PlanAgent 최종 서비스 기획서",
+        f"\n> 기획 주제: {topic}",
+    ]
+    for heading, output in sections:
+        document.extend([f"\n## {heading}", get_task_output(output)])
+
+    if len(task_outputs) >= 5:
+        document.extend([
+            "\n## 5. 기획 검증 로그",
+            get_task_output(task_outputs[4]),
+        ])
+    return "\n\n".join(document).strip() + "\n"
+
+
 def main() -> None:
     args = parse_args()
     user_topic = get_topic(args.topic)
@@ -73,16 +102,19 @@ def main() -> None:
     print("기획서를 생성하는 중입니다...")
 
     # 2. Crew 실행
-    result = build_crew(korean_strictly_prompt).kickoff()
-    result_text = str(getattr(result, "raw", result))
+    crew = build_crew(korean_strictly_prompt)
+    result = crew.kickoff()
+    task_outputs = list(getattr(result, "tasks_output", []))
+    task_outputs = [
+        translate_if_needed(get_task_output(task_output), llm)
+        for task_output in task_outputs
+    ]
+    result_text = compose_final_document(user_topic, task_outputs)
 
-    # 3. 한자가 남은 경우 최종 결과를 번역
-    result_text = translate_if_needed(result_text, llm)
-
-    # 4. 최종 기획서 Markdown 파일 저장
+    # 3. 최종 기획서 Markdown 파일 저장
     output_path.write_text(result_text, encoding="utf-8")
 
-    # 5. 실행 로그 JSON 파일 자동 저장
+    # 4. 실행 로그 JSON 파일 자동 저장
     log_file_path = save_execution_log(user_topic, korean_strictly_prompt, result_text)
 
     print("=" * 60)

@@ -18,6 +18,8 @@ class Settings:
         "FURIOSA_BASE_URL", "https://endpoint.access.furiosa.dev/v1"
     )
     furiosa_api_key: str = os.getenv("FURIOSA_API_KEY", "")
+    max_tokens: int = int(os.getenv("PLANAGENT_MAX_TOKENS", "4096"))
+    context_window_size: int = int(os.getenv("PLANAGENT_CONTEXT_WINDOW", "32768"))
     serper_api_key: str = os.getenv("SERPER_API_KEY", "")
     topic: str = os.getenv("PLANAGENT_TOPIC", "AI 기반 쇼핑 추천 앱")
     output_file: Path = Path(os.getenv("PLANAGENT_OUTPUT", "outputs/최종기획서.md"))

@@ -22,7 +22,9 @@ STRICT_KOREAN_PROMPT = (
     "You are a strictly Korean-speaking professional assistant.\n"
     "All outputs, thought processes, headings, and detailed text MUST be written 100% in natural Korean.\n"
     "Do NOT output Chinese characters (한자) or Chinese words under any circumstances.\n"
-    "모든 답변과 분석 내용은 절대로 중국어나 다른 외국어를 쓰지 말고 오직 한글로만 작성해야 합니다."
+    "모든 답변과 분석 내용은 절대로 중국어나 다른 외국어를 쓰지 말고 오직 한글로만 작성해야 합니다.\n"
+    "서비스 아이디어의 범위를 벗어난 외부 시스템이나 제품을 임의로 만들지 마십시오.\n"
+    "지정된 기획서 형식과 순서를 지키고 완성된 마크다운으로 출력하십시오."
 )
 
 MARKET_SYSTEM_PROMPT = (
@@ -53,6 +55,8 @@ llm = LLM(
     model=settings.planagent_model,
     base_url=settings.furiosa_base_url,
     api_key=settings.furiosa_api_key,
+    max_tokens=settings.max_tokens,
+    context_window_size=settings.context_window_size,
 )
 
 

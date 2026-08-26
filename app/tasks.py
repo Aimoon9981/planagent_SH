@@ -16,6 +16,9 @@ def build_tasks(topic: str, agents: dict[str, Agent]) -> list[Task]:
         description=(
             f"'{topic}' 서비스를 대상으로 PESTEL 6개 영역과 Porter 5 Forces를 분석하라. "
             "정량적 근거를 제시하고 핵심 성공 요인 5가지를 도출하라. "
+            "표와 설명은 핵심만 간결하게 작성하고 전체 분량은 1200토큰 이내로 제한하라. "
+            "Porter 점수는 '위협 수준(0~100점)'으로 정의하고, 점수가 높을수록 위협이 "
+            "크다는 동일한 기준으로 모든 항목을 평가하라. 각 점수에는 한 줄 근거를 붙여라. "
             + korea_context_rule
         ),
         expected_output="대한민국 시장 기준의 PESTEL 6개 영역 분석 표와 Porter 5 Forces, 핵심 성공 요인 5가지",
@@ -26,6 +29,7 @@ def build_tasks(topic: str, agents: dict[str, Agent]) -> list[Task]:
             "시장 분석 결과를 근거로 Lean Canvas 9개 블록, 핵심 가치 제안, "
             "경쟁 우위와 핵심 성공 요인을 작성하라. TAM, SAM, SOM은 Top-down과 "
             "Bottom-up 방식으로 각각 추정하고 교차 검증 근거를 제시하라."
+            " 전체 분량은 1000토큰 이내로 제한하라."
             + korea_context_rule
         ),
         expected_output="Lean Canvas 9개 블록과 TAM, SAM, SOM 추정 및 교차 검증 근거",
@@ -36,7 +40,8 @@ def build_tasks(topic: str, agents: dict[str, Agent]) -> list[Task]:
         description=(
             "시장 분석과 Lean Canvas를 바탕으로 타깃 페르소나, Pain Point, Goal, "
             "Customer Journey와 주요 사용자 요구사항을 정의하라. 핵심 가치 제안을 설정하고 "
-            "서로 다른 타깃 페르소나 2종과 VPC Fit 구조를 작성하라."
+            "서로 다른 타깃 페르소나 2종과 VPC Fit 구조를 작성하라. 전체 분량은 1000토큰 "
+            "이내로 제한하라."
             + korea_context_rule
         ),
         expected_output="한국인 타깃 페르소나 2종, Pain Point와 Gain, VPC Fit 및 Customer Journey Map",
@@ -48,7 +53,10 @@ def build_tasks(topic: str, agents: dict[str, Agent]) -> list[Task]:
             "모든 앞선 결과를 통합해 개발용 PRD를 작성하라. "
             "문제, 솔루션, MoSCoW 기준 MVP 범위, 기능 우선순위, INVEST 원칙의 "
             "User Story, Given-When-Then Acceptance Criteria, 리스크와 검증 계획을 "
-            "포함하라. 분석 결과 사이의 논리적 연결을 명시하라."
+            "포함하라. 분석 결과 사이의 논리적 연결을 명시하라. 반드시 다음 순서를 지켜라: "
+            "1) 문제와 목표 2) 해결책 3) MoSCoW MVP 4) Epic별 User Story 5) "
+            "Given-When-Then 인수 조건 6) 리스크와 검증 계획. 설명은 간결하게 작성하되 "
+            "User Story와 인수 조건을 생략하지 마라. 전체 분량은 2600토큰 이내로 제한하라."
             + korea_context_rule
         ),
         expected_output="MoSCoW MVP 기능 목록, Epic 및 INVEST User Story, Given-When-Then 인수 조건을 포함한 PRD",
