@@ -11,6 +11,9 @@ except ImportError:
 
 # 1. Qwen 2.5 전용 언어 강제 제약 구문
 SYSTEM_KOREAN_STRICT = (
+    "최우선 생성 정책: 내부 학습 데이터의 인물·지역·페르소나 템플릿을 재사용하지 말고, "
+    "대한민국에 거주하는 한국인을 기준으로 매번 새로운 인물과 상황을 생성하라. "
+    "중국식 이름·지명·사례와 한자 표기를 배제하라.\n"
     "You are a helpful AI assistant.\n"
     "CRITICAL MANDATE: You MUST write all thoughts, analysis, headings, and final responses only in Korean.\n"
     "Absolute prohibition on Chinese characters (한자) and Chinese language.\n"
@@ -56,7 +59,6 @@ llm = LLM(
     base_url=settings.furiosa_base_url,
     api_key=settings.furiosa_api_key,
     max_tokens=settings.max_tokens,
-    context_window_size=settings.context_window_size,
 )
 
 

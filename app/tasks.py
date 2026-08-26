@@ -56,10 +56,14 @@ def build_tasks(topic: str, agents: dict[str, Agent]) -> list[Task]:
             "포함하라. 분석 결과 사이의 논리적 연결을 명시하라. 반드시 다음 순서를 지켜라: "
             "1) 문제와 목표 2) 해결책 3) MoSCoW MVP 4) Epic별 User Story 5) "
             "Given-When-Then 인수 조건 6) 리스크와 검증 계획. 설명은 간결하게 작성하되 "
-            "User Story와 인수 조건을 생략하지 마라. 전체 분량은 2600토큰 이내로 제한하라."
+            "User Story와 인수 조건을 생략하지 마라. "
+            "마지막에 추적성 매핑표를 추가하여 Market Agent의 PESTEL 기회·위협과 "
+            "UX Agent의 각 페르소나 Pain Point를 최종 PRD의 기능, User Story, "
+            "Given-When-Then 인수 조건에 1:1로 매핑하라. 매핑되지 않은 분석 항목은 "
+            "누락 사유와 보완 계획을 명시하라. 전체 분량은 2600토큰 이내로 제한하라."
             + korea_context_rule
         ),
-        expected_output="MoSCoW MVP 기능 목록, Epic 및 INVEST User Story, Given-When-Then 인수 조건을 포함한 PRD",
+        expected_output="MoSCoW MVP 기능 목록, Epic 및 INVEST User Story, Given-When-Then 인수 조건, PESTEL·페르소나·기능 1:1 추적성 매핑표를 포함한 PRD",
         agent=agents["product_owner"],
         context=[market_task, strategy_task, ux_task],
     )

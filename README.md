@@ -10,6 +10,7 @@
 - `app/crew.py`: 순차 실행 Crew 구성
 - `app/translation.py`: 중국어 감지 및 한국어 번역 후처리
 - `app/config.py`: Ollama 모델, 주제, 결과 경로 설정
+- `streamlit_app.py`: 아이디어 입력과 Agent 결과 탭을 제공하는 웹 UI
 - `docs/00_MASTER_PRD.md`: PlanAgent 제품 요구사항과 검증 원칙
 - `outputs/`: 생성된 기획서 저장 위치
 - `tests/`: 구조 및 기본 동작 테스트
@@ -61,6 +62,14 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 python main.py
 ```
+
+## Streamlit 웹 UI
+
+```powershell
+streamlit run streamlit_app.py
+```
+
+브라우저에서 `http://localhost:8501`을 열고 서비스 아이디어를 입력하면 `PESTEL`, `Lean Canvas`, `PRD` 탭에서 결과를 확인할 수 있습니다.
 
 Ollama가 실행 중이고 `qwen2.5` 모델이 준비되어 있어야 합니다. 다른 모델이나 주제는 `.env` 또는 `--topic`으로 변경할 수 있습니다.
 
