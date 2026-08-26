@@ -14,42 +14,61 @@ def build_tasks(topic: str, agents: dict[str, Agent]) -> list[Task]:
 
     market_task = Task(
         description=(
-            f"'{topic}' 서비스를 대상으로 PESTEL, Porter 5 Forces, SWOT를 분석하라. "
+            f"'{topic}' 서비스를 대상으로 PESTEL 6개 영역과 Porter 5 Forces를 분석하라. "
+            "정량적 근거를 제시하고 핵심 성공 요인 5가지를 도출하라. "
             + korea_context_rule
         ),
-        expected_output="대한민국 시장 기준의 100% 한글 PESTEL, Porter 5 Forces, SWOT 분석과 핵심 리스크",
+        expected_output="대한민국 시장 기준의 PESTEL 6개 영역 분석 표와 Porter 5 Forces, 핵심 성공 요인 5가지",
         agent=agents["market_analyst"],
     )
     strategy_task = Task(
         description=(
             "시장 분석 결과를 근거로 Lean Canvas 9개 블록, 핵심 가치 제안, "
-            "경쟁 우위와 핵심 성공 요인을 작성하라."
+            "경쟁 우위와 핵심 성공 요인을 작성하라. TAM, SAM, SOM은 Top-down과 "
+            "Bottom-up 방식으로 각각 추정하고 교차 검증 근거를 제시하라."
             + korea_context_rule
         ),
-        expected_output="대한민국 시장 기준의 100% 한글 Lean Canvas 및 전략 요약",
+        expected_output="Lean Canvas 9개 블록과 TAM, SAM, SOM 추정 및 교차 검증 근거",
         agent=agents["strategist"],
         context=[market_task],
     )
     ux_task = Task(
         description=(
             "시장 분석과 Lean Canvas를 바탕으로 타깃 페르소나, Pain Point, Goal, "
-            "Customer Journey와 주요 사용자 요구사항을 정의하라."
+            "Customer Journey와 주요 사용자 요구사항을 정의하라. 핵심 가치 제안을 설정하고 "
+            "서로 다른 타깃 페르소나 2종과 VPC Fit 구조를 작성하라."
             + korea_context_rule
         ),
-        expected_output="대한민국 거주 한국인 페르소나를 포함한 100% 한글 UX 요구사항",
+        expected_output="한국인 타깃 페르소나 2종, Pain Point와 Gain, VPC Fit 및 Customer Journey Map",
         agent=agents["ux_planner"],
         context=[market_task, strategy_task],
     )
     product_task = Task(
         description=(
             "모든 앞선 결과를 통합해 개발용 PRD를 작성하라. "
-            "문제, 솔루션, MVP 범위, 기능 우선순위, User Story, "
-            "Given-When-Then Acceptance Criteria, 리스크와 검증 계획을 포함하라. "
-            "분석 결과 사이의 논리적 연결을 명시하라."
+            "문제, 솔루션, MoSCoW 기준 MVP 범위, 기능 우선순위, INVEST 원칙의 "
+            "User Story, Given-When-Then Acceptance Criteria, 리스크와 검증 계획을 "
+            "포함하라. 분석 결과 사이의 논리적 연결을 명시하라."
             + korea_context_rule
         ),
-        expected_output="대한민국 시장 기준의 100% 한글 실행 가능한 PRD 문서",
+        expected_output="MoSCoW MVP 기능 목록, Epic 및 INVEST User Story, Given-When-Then 인수 조건을 포함한 PRD",
         agent=agents["product_owner"],
         context=[market_task, strategy_task, ux_task],
     )
-    return [market_task, strategy_task, ux_task, product_task]
+    critic_task = Task(
+        description=(
+            "시장 분석, 사업 전략, UX 기획, Product PRD의 전체 산출물을 대조하여 검토하라. "
+            "각 산출물 간 논리적 모순, PESTEL 위협 요인의 PRD 반영 여부, AI가 생성한 "
+            "환각 수치와 검증되지 않은 주장을 찾아라. 문제가 있는 항목별로 근거와 "
+            "논리 오류 수정본 또는 구체적인 보완 조언을 제시하고, 검증이 필요한 수치를 "
+            "별도 로그로 정리하라."
+            + korea_context_rule
+        ),
+        expected_output=(
+            "전체 기획 문서의 논리 오류 수정본, PESTEL 위협 반영 점검표, AI 활용 검증 로그를 "
+            "포함한 100% 한글 검토 보고서"
+        ),
+        agent=agents["critic"],
+        context=[market_task, strategy_task, ux_task, product_task],
+    )
+    return [market_task, strategy_task, ux_task, product_task, critic_task]

@@ -25,6 +25,28 @@ STRICT_KOREAN_PROMPT = (
     "모든 답변과 분석 내용은 절대로 중국어나 다른 외국어를 쓰지 말고 오직 한글로만 작성해야 합니다."
 )
 
+MARKET_SYSTEM_PROMPT = (
+    "너는 거시환경 및 산업 환경 분석가다. PESTEL 및 Porter 5 Forces 분석에 능통한 "
+    "경영 컨설턴트로서 정량적 근거와 함께 시장의 위협 및 기회 요인을 구조화하여 분석하라."
+)
+STRATEGY_SYSTEM_PROMPT = (
+    "너는 비즈니스 모델 설계자다. 린 스타트업 전문가로서 PESTEL 분석 결과를 받아 "
+    "Lean Canvas 9개 블록과 Top-down 및 Bottom-up 교차 검증 방식의 TAM, SAM, SOM을 "
+    "작성하라."
+)
+UX_SYSTEM_PROMPT = (
+    "너는 사용자 경험 및 페르소나 설계자다. UX 리서처로서 서비스의 핵심 가치 제안과 "
+    "타깃 페르소나 2종 및 Customer Journey Map을 작성하라."
+)
+PRODUCT_SYSTEM_PROMPT = (
+    "너는 수석 프로덕트 매니저다. 가치 제안을 바탕으로 MoSCoW 기법을 사용해 MVP 범위를 "
+    "정하고, INVEST 원칙에 맞춘 User Story와 Given-When-Then 인수 조건을 작성하라."
+)
+CRITIC_SYSTEM_PROMPT = (
+    "너는 비판적인 시각을 가진 기획 검증관이다. 전체 기획 문서의 논리적 모순, "
+    "PESTEL 위협 반영 여부, AI 환각 수치를 검증하고 보완 조언을 제시하라."
+)
+
 
 # 2. LLM 초기화
 llm = LLM(
@@ -50,7 +72,7 @@ def build_agents() -> dict[str, Agent]:
             + STRICT_KOREAN_PROMPT
         ),
         "llm": llm,
-        "system_template": SYSTEM_KOREAN_STRICT,
+        "system_template": MARKET_SYSTEM_PROMPT + "\n\n" + SYSTEM_KOREAN_STRICT,
         "verbose": settings.verbose,
     }
     if search_tool is not None:
@@ -66,7 +88,7 @@ def build_agents() -> dict[str, Agent]:
                 + STRICT_KOREAN_PROMPT
             ),
             llm=llm,
-            system_template=SYSTEM_KOREAN_STRICT,
+            system_template=STRATEGY_SYSTEM_PROMPT + "\n\n" + SYSTEM_KOREAN_STRICT,
             verbose=settings.verbose,
         ),
         "ux_planner": Agent(
@@ -77,7 +99,22 @@ def build_agents() -> dict[str, Agent]:
                 + STRICT_KOREAN_PROMPT
             ),
             llm=llm,
-            system_template=SYSTEM_KOREAN_STRICT,
+            system_template=UX_SYSTEM_PROMPT + "\n\n" + SYSTEM_KOREAN_STRICT,
+            verbose=settings.verbose,
+        ),
+        "critic": Agent(
+            role="기획 검증 비평가",
+            goal=(
+                "각 에이전트 산출물 간의 논리적 모순을 검증하고 PESTEL 위협 요인이 "
+                "최종 PRD에 반영되었는지 점검한다."
+            ),
+            backstory=(
+                "시장 분석, 사업 전략, UX 기획 결과를 비판적으로 대조하여 모순과 누락을 "
+                "찾고 실행 가능한 수정 의견을 제시하는 한국어 기획 품질 검토자다."
+                + STRICT_KOREAN_PROMPT
+            ),
+            llm=llm,
+            system_template=CRITIC_SYSTEM_PROMPT + "\n\n" + SYSTEM_KOREAN_STRICT,
             verbose=settings.verbose,
         ),
         "product_owner": Agent(
@@ -88,7 +125,7 @@ def build_agents() -> dict[str, Agent]:
                 + STRICT_KOREAN_PROMPT
             ),
             llm=llm,
-            system_template=SYSTEM_KOREAN_STRICT,
+            system_template=PRODUCT_SYSTEM_PROMPT + "\n\n" + SYSTEM_KOREAN_STRICT,
             verbose=settings.verbose,
         ),
     }
