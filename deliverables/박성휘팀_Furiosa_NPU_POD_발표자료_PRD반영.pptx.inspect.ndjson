@@ -1,0 +1,222 @@
+{"kind":"deck","id":"pr/s97618","name":"Deck"}
+{"kind":"layout","layoutId":"65fd7a4d-ad39-4a2e-9315-a4748d96d606","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"0f60e18b-b017-437a-b7c1-e1102b649eed","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/wxzwe6","slide":1,"title":"Furiosa NPU POD 기반","textShapes":5}
+{"kind":"textbox","id":"sh/z6xc72pg","slide":1,"text":"Furiosa NPU POD 기반","textPreview":"Furiosa NPU POD 기반","textChars":18,"textLines":1,"bbox":[72,90,900,44]}
+{"kind":"textbox","id":"sh/k76d07q1","slide":1,"text":"멀티 에이전트\n서비스 기획 자동화 플랫폼","textPreview":"멀티 에이전트 | 서비스 기획 자동화 플랫폼","textChars":22,"textLines":2,"bbox":[72,150,1000,180]}
+{"kind":"textbox","id":"sh/l8fu9s7m","slide":1,"text":"PlanAgent 프로젝트 발표","textPreview":"PlanAgent 프로젝트 발표","textChars":17,"textLines":1,"bbox":[76,360,600,34]}
+{"kind":"shape","id":"sh/ah4vad8z","slide":1,"bbox":[72,470,1136,1]}
+{"kind":"textbox","id":"sh/bidc3ipk","slide":1,"text":"박성휘팀  |  박성휘  |  20221612","textPreview":"박성휘팀  |  박성휘  |  20221612","textChars":25,"textLines":1,"bbox":[72,500,760,30]}
+{"kind":"textbox","id":"sh/c3mdcnq5","slide":1,"text":"FuriosaAI NPU 멀티모달 프로젝트","textPreview":"FuriosaAI NPU 멀티모달 프로젝트","textChars":23,"textLines":1,"bbox":[72,548,760,26]}
+{"kind":"notes","id":"nt/wxzwe6","slide":1,"text":""}
+{"kind":"slide","id":"sl/lc6c75","slide":2,"title":"PROBLEM","textShapes":9}
+{"kind":"textbox","id":"sh/4zix8365","slide":2,"text":"PROBLEM","textPreview":"PROBLEM","textChars":7,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/3y9gfipk","slide":2,"text":"기획 문서는 여러 단계가 끊기기 쉽습니다","textPreview":"기획 문서는 여러 단계가 끊기기 쉽습니다","textChars":22,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/2x0f6dof","slide":2,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/hwryd87u","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"textbox","id":"sh/gvix4369","slide":2,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,215,20,28]}
+{"kind":"textbox","id":"sh/fu9gbypo","slide":2,"text":"시장 분석, 페르소나, PRD를 각각 작성하는 데 리소스가 많이 든다.","textPreview":"시장 분석, 페르소나, PRD를 각각 작성하는 데 리소스가 많이 든다.","textChars":39,"textLines":1,"bbox":[120,215,1012,44]}
+{"kind":"textbox","id":"sh/ut0f2to3","slide":2,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,303,20,28]}
+{"kind":"textbox","id":"sh/1svyps7y","slide":2,"text":"시장 위협 요인과 PRD 우선순위가 끊기면 논리적 오류가 생긴다.","textPreview":"시장 위협 요인과 PRD 우선순위가 끊기면 논리적 오류가 생긴다.","textChars":36,"textLines":1,"bbox":[120,303,1012,44]}
+{"kind":"textbox","id":"sh/0rmhg76d","slide":2,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,391,20,28]}
+{"kind":"textbox","id":"sh/mtszadwz","slide":2,"text":"기밀 아이디어를 외부 Cloud API로 전송할 때 보안·비용 부담이 생긴다.","textPreview":"기밀 아이디어를 외부 Cloud API로 전송할 때 보안·비용 부담이 생긴다.","textChars":43,"textLines":1,"bbox":[120,391,1012,44]}
+{"kind":"notes","id":"nt/lc6c75","slide":2,"text":""}
+{"kind":"slide","id":"sl/czimwl","slide":3,"title":"GOAL","textShapes":11}
+{"kind":"textbox","id":"sh/25sfa14v","slide":3,"text":"GOAL","textPreview":"GOAL","textChars":4,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/ps3e5gn6","slide":3,"text":"한 줄 아이디어를 실행 가능한 PRD 초안으로","textPreview":"한 줄 아이디어를 실행 가능한 PRD 초안으로","textChars":25,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/oraxcbm1","slide":3,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/f21wzm54","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/e1sf6h4j","slide":3,"bbox":[72,230,255,125]}
+{"kind":"textbox","id":"sh/14je1wna","slide":3,"text":"서비스 아이디어 입력","textPreview":"서비스 아이디어 입력","textChars":11,"textLines":1,"bbox":[90,254,219,85]}
+{"kind":"textbox","id":"sh/g3ax8rmp","slide":3,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[342,267,40,42]}
+{"kind":"shape","id":"sh/ryhwvm58","slide":3,"bbox":[402,230,255,125]}
+{"kind":"textbox","id":"sh/6x8f2h4n","slide":3,"text":"멀티 에이전트 분석","textPreview":"멀티 에이전트 분석","textChars":10,"textLines":1,"bbox":[420,254,219,85]}
+{"kind":"textbox","id":"sh/wzqpcnm5","slide":3,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[672,267,40,42]}
+{"kind":"shape","id":"sh/x0jqls3a","slide":3,"bbox":[732,230,255,125]}
+{"kind":"textbox","id":"sh/ax87ad4z","slide":3,"text":"PRD·User Story","textPreview":"PRD·User Story","textChars":14,"textLines":1,"bbox":[750,254,219,85]}
+{"kind":"textbox","id":"sh/vyh8jilk","slide":3,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1002,267,40,42]}
+{"kind":"shape","id":"sh/8vqp83mt","slide":3,"bbox":[1070,230,138,125]}
+{"kind":"textbox","id":"sh/9wzqh83e","slide":3,"text":"결과·로그 저장","textPreview":"결과·로그 저장","textChars":8,"textLines":1,"bbox":[1088,254,102,85]}
+{"kind":"textbox","id":"sh/m9876t4n","slide":3,"text":"PESTEL부터 Lean Canvas, 페르소나, PRD·User Story까지 연결하고 실행 시간을 함께 남깁니다.","textPreview":"PESTEL부터 Lean Canvas, 페르소나, PRD·User Story까지 연결하고 실행 시간을 함께 남깁니다.","textChars":65,"textLines":1,"bbox":[72,450,1070,54]}
+{"kind":"notes","id":"nt/czimwl","slide":3,"text":""}
+{"kind":"slide","id":"sl/ecus53","slide":4,"title":"ARCHITECTURE","textShapes":11}
+{"kind":"textbox","id":"sh/m1wjq54j","slide":4,"text":"ARCHITECTURE","textPreview":"ARCHITECTURE","textChars":12,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/94n210na","slide":4,"text":"CrewAI 흐름을 NPU POD 추론 서버에 연결합니다","textPreview":"CrewAI 흐름을 NPU POD 추론 서버에 연결합니다","textChars":31,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/83e1svmp","slide":4,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/zylkvq5s","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/excjml4n","slide":4,"bbox":[72,245,200,122]}
+{"kind":"textbox","id":"sh/l0n2x0ny","slide":4,"text":"VS Code·Git Bash\n로컬 개발 환경","textPreview":"VS Code·Git Bash | 로컬 개발 환경","textChars":25,"textLines":2,"bbox":[90,269,164,82]}
+{"kind":"textbox","id":"sh/0ze1ovmd","slide":4,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[280,282,34,42]}
+{"kind":"shape","id":"sh/ralkr65w","slide":4,"bbox":[330,245,220,122]}
+{"kind":"textbox","id":"sh/q9cji14b","slide":4,"text":"Streamlit·CrewAI\n화면·흐름 제어","textPreview":"Streamlit·CrewAI | 화면·흐름 제어","textChars":25,"textLines":2,"bbox":[348,269,184,82]}
+{"kind":"textbox","id":"sh/8n2t8721","slide":4,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[558,282,34,42]}
+{"kind":"shape","id":"sh/9obu1c36","slide":4,"bbox":[610,245,150,122]}
+{"kind":"textbox","id":"sh/m1kb6xkv","slide":4,"text":"SSH 터널","textPreview":"SSH 터널","textChars":6,"textLines":1,"bbox":[628,269,114,82]}
+{"kind":"textbox","id":"sh/nmtcz2lg","slide":4,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[768,282,34,42]}
+{"kind":"shape","id":"sh/0z2t472p","slide":4,"bbox":[820,245,330,122]}
+{"kind":"textbox","id":"sh/l0buxs3a","slide":4,"text":"Furiosa NPU POD\nQwen3-8B 서버","textPreview":"Furiosa NPU POD | Qwen3-8B 서버","textChars":27,"textLines":2,"bbox":[838,269,294,82]}
+{"kind":"textbox","id":"sh/yx0b2xkj","slide":4,"text":"NPU는 반복적인 프레임워크 텍스트 추론을 담당하고, 로컬 PC는 화면·코드·터널 연결을 담당합니다.","textPreview":"NPU는 반복적인 프레임워크 텍스트 추론을 담당하고, 로컬 PC는 화면·코드·터널 연결을 담당합니다.","textChars":56,"textLines":1,"bbox":[72,458,1080,42]}
+{"kind":"notes","id":"nt/ecus53","slide":4,"text":""}
+{"kind":"slide","id":"sl/cx4vvi","slide":5,"title":"AGENT FLOW","textShapes":13}
+{"kind":"textbox","id":"sh/itcjylgb","slide":5,"text":"AGENT FLOW","textPreview":"AGENT FLOW","textChars":10,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/5w329gf2","slide":5,"text":"역할 분리와 병렬 실행으로 기획 흐름을 구성합니다","textPreview":"역할 분리와 병렬 실행으로 기획 흐름을 구성합니다","textChars":27,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/4vul0vyh","slide":5,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/vq1k36x0","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/upsju1gf","slide":5,"bbox":[72,280,180,110]}
+{"kind":"textbox","id":"sh/hsj25gf6","slide":5,"text":"시장 분석\nPESTEL·SWOT","textPreview":"시장 분석 | PESTEL·SWOT","textChars":17,"textLines":2,"bbox":[90,304,144,70]}
+{"kind":"textbox","id":"sh/gra1wbyl","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[270,315,42,42]}
+{"kind":"shape","id":"sh/fm5kfax4","slide":5,"bbox":[340,205,180,110]}
+{"kind":"textbox","id":"sh/elw365wj","slide":5,"text":"전략 분석\nCanvas·TAM","textPreview":"전략 분석 | Canvas·TAM","textChars":16,"textLines":2,"bbox":[358,229,144,70]}
+{"kind":"shape","id":"sh/kbaxsrq1","slide":5,"bbox":[340,352,180,110]}
+{"kind":"textbox","id":"sh/5cjy1w7m","slide":5,"text":"UX 분석\n페르소나·VPC","textPreview":"UX 분석 | 페르소나·VPC","textChars":14,"textLines":2,"bbox":[358,376,144,70]}
+{"kind":"textbox","id":"sh/i9sfqh8v","slide":5,"text":"↘","textPreview":"↘","textChars":1,"textLines":1,"bbox":[538,244,42,42]}
+{"kind":"textbox","id":"sh/ja1gzm9g","slide":5,"text":"↗","textPreview":"↗","textChars":1,"textLines":1,"bbox":[538,371,42,42]}
+{"kind":"shape","id":"sh/w7axo7qp","slide":5,"bbox":[610,280,185,110]}
+{"kind":"textbox","id":"sh/x8jyxcra","slide":5,"text":"PRD\nUser Story","textPreview":"PRD | User Story","textChars":14,"textLines":2,"bbox":[628,304,149,70]}
+{"kind":"textbox","id":"sh/a58fmx8z","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[812,315,42,42]}
+{"kind":"shape","id":"sh/v61wv294","slide":5,"bbox":[885,280,210,110]}
+{"kind":"textbox","id":"sh/8jqxk7qt","slide":5,"text":"Critic\n논리·수치 점검","textPreview":"Critic | 논리·수치 점검","textChars":15,"textLines":2,"bbox":[903,304,174,70]}
+{"kind":"textbox","id":"sh/9kzetcre","slide":5,"text":"Market 이후 Strategy와 UX는 동시에 실행되고, Product가 두 결과를 PRD로 통합합니다.","textPreview":"Market 이후 Strategy와 UX는 동시에 실행되고, Product가 두 결과를 PRD로 통합합니다.","textChars":60,"textLines":1,"bbox":[72,530,1080,32]}
+{"kind":"notes","id":"nt/cx4vvi","slide":5,"text":""}
+{"kind":"slide","id":"sl/cdlht3","slide":6,"title":"FAST MODE","textShapes":17}
+{"kind":"textbox","id":"sh/o7up03qd","slide":6,"text":"FAST MODE","textPreview":"FAST MODE","textChars":9,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/n6lory9s","slide":6,"text":"빠른 초안이 필요할 때는 Critic을 생략합니다","textPreview":"빠른 초안이 필요할 때는 Critic을 생략합니다","textChars":27,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/m5cnyd87","slide":6,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/1436p8r2","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/03u5w3ah","slide":6,"bbox":[72,210,512,310]}
+{"kind":"textbox","id":"sh/z21ony9w","slide":6,"text":"정밀 모드","textPreview":"정밀 모드","textChars":5,"textLines":1,"bbox":[104,245,410,36]}
+{"kind":"textbox","id":"sh/e1snutsb","slide":6,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[104,315,20,28]}
+{"kind":"textbox","id":"sh/d0j61orq","slide":6,"text":"Critic 검증 포함","textPreview":"Critic 검증 포함","textChars":12,"textLines":1,"bbox":[132,315,382,44]}
+{"kind":"textbox","id":"sh/cfa5sja5","slide":6,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[104,377,20,28]}
+{"kind":"textbox","id":"sh/a9crqlw3","slide":6,"text":"최대 출력 분량 유지","textPreview":"최대 출력 분량 유지","textChars":11,"textLines":1,"bbox":[132,377,382,44]}
+{"kind":"textbox","id":"sh/bul8zqdo","slide":6,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[104,439,20,28]}
+{"kind":"textbox","id":"sh/wvu9svet","slide":6,"text":"제출 전 논리 검토에 적합","textPreview":"제출 전 논리 검토에 적합","textChars":14,"textLines":1,"bbox":[132,439,382,44]}
+{"kind":"shape","id":"sh/xw3q1gve","slide":6,"bbox":[624,210,584,310]}
+{"kind":"textbox","id":"sh/m5srm1wr","slide":6,"text":"FAST 모드","textPreview":"FAST 모드","textChars":7,"textLines":1,"bbox":[656,245,410,36]}
+{"kind":"textbox","id":"sh/n618v6dc","slide":6,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[656,315,20,28]}
+{"kind":"textbox","id":"sh/o7a9obex","slide":6,"text":"Critic 작업 생략","textPreview":"Critic 작업 생략","textChars":12,"textLines":1,"bbox":[684,315,472,44]}
+{"kind":"textbox","id":"sh/983qxgvi","slide":6,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[656,377,20,28]}
+{"kind":"textbox","id":"sh/e1sri1wv","slide":6,"text":"에이전트 출력 분량 축소","textPreview":"에이전트 출력 분량 축소","textChars":13,"textLines":1,"bbox":[684,377,472,44]}
+{"kind":"textbox","id":"sh/z218r6xg","slide":6,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[656,439,20,28]}
+{"kind":"textbox","id":"sh/3udw3ypw","slide":6,"text":"모델 최대 응답을 1,500토큰으로 제한","textPreview":"모델 최대 응답을 1,500토큰으로 제한","textChars":22,"textLines":1,"bbox":[684,439,472,44]}
+{"kind":"notes","id":"nt/cdlht3","slide":6,"text":""}
+{"kind":"slide","id":"sl/7ox1sa","slide":7,"title":"PRD","textShapes":9}
+{"kind":"textbox","id":"sh/hs72xw7m","slide":7,"text":"PRD","textPreview":"PRD","textChars":3,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/u5gj2h8b","slide":7,"text":"VPC는 사용자 문제를 기획 기능으로 연결합니다","textPreview":"VPC는 사용자 문제를 기획 기능으로 연결합니다","textChars":26,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/v6pkvmpg","slide":7,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/4vy18bqd","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/5wr21w7y","slide":7,"bbox":[72,230,310,140]}
+{"kind":"textbox","id":"sh/itgj6187","slide":7,"text":"초기 창업가·1인 기획자\n시간과 문서 구조 부담","textPreview":"초기 창업가·1인 기획자 | 시간과 문서 구조 부담","textChars":26,"textLines":2,"bbox":[90,254,274,100]}
+{"kind":"textbox","id":"sh/jupkz6ps","slide":7,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[410,275,48,42]}
+{"kind":"shape","id":"sh/kze1w7qt","slide":7,"bbox":[500,230,270,140]}
+{"kind":"textbox","id":"sh/l0n2pc7e","slide":7,"text":"한 줄 아이디어\n분석·전략·UX 초안","textPreview":"한 줄 아이디어 | 분석·전략·UX 초안","textChars":20,"textLines":2,"bbox":[518,254,234,100]}
+{"kind":"textbox","id":"sh/54ryhozy","slide":7,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[798,275,48,42]}
+{"kind":"shape","id":"sh/k3ihojyd","slide":7,"bbox":[888,230,260,140]}
+{"kind":"textbox","id":"sh/j29gfehs","slide":7,"text":"PRD·User Story\n인수 조건","textPreview":"PRD·User Story | 인수 조건","textChars":20,"textLines":2,"bbox":[906,254,224,100]}
+{"kind":"textbox","id":"sh/i10zm9g7","slide":7,"text":"시장·페르소나 분석을 최종 기능과 인수 조건으로 추적할 수 있도록 구성했습니다.","textPreview":"시장·페르소나 분석을 최종 기능과 인수 조건으로 추적할 수 있도록 구성했습니다.","textChars":44,"textLines":1,"bbox":[72,458,1080,42]}
+{"kind":"notes","id":"nt/7ox1sa","slide":7,"text":""}
+{"kind":"slide","id":"sl/kzwij0","slide":8,"title":"MVP","textShapes":11}
+{"kind":"textbox","id":"sh/nadoz2xw","slide":8,"text":"MVP","textPreview":"MVP","textChars":3,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/obmp87eh","slide":8,"text":"MoSCoW로 구현 우선순위를 명확히 합니다","textPreview":"MoSCoW로 구현 우선순위를 명확히 합니다","textChars":24,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/pwv61cfm","slide":8,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/e5k72xwz","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/f6tov2xk","slide":8,"bbox":[92,205,170,58]}
+{"kind":"textbox","id":"sh/072p47e5","slide":8,"text":"Must","textPreview":"Must","textChars":4,"textLines":1,"bbox":[112,220,130,28]}
+{"kind":"textbox","id":"sh/18v6xcfq","slide":8,"text":"아이디어 입력, 분석·PRD 생성, 결과 탭, Markdown 저장","textPreview":"아이디어 입력, 분석·PRD 생성, 결과 탭, Markdown 저장","textChars":37,"textLines":1,"bbox":[310,215,820,42]}
+{"kind":"shape","id":"sh/y1o7ehwj","slide":8,"bbox":[92,295,170,58]}
+{"kind":"textbox","id":"sh/z2x87mx4","slide":8,"text":"Should","textPreview":"Should","textChars":6,"textLines":1,"bbox":[112,310,130,28]}
+{"kind":"textbox","id":"sh/vap07qx4","slide":8,"text":"Critic 검증, JSON 시간 로그, 한국어 결과 정제·검색 근거 확인","textPreview":"Critic 검증, JSON 시간 로그, 한국어 결과 정제·검색 근거 확인","textChars":41,"textLines":1,"bbox":[310,305,820,42]}
+{"kind":"shape","id":"sh/a9gjelwz","slide":8,"bbox":[92,385,170,58]}
+{"kind":"textbox","id":"sh/xc7i9gfa","slide":8,"text":"Could","textPreview":"Could","textChars":5,"textLines":1,"bbox":[112,400,130,28]}
+{"kind":"textbox","id":"sh/wby1gvep","slide":8,"text":"PDF·DOCX 내보내기, Cloud LLM 자동 전환","textPreview":"PDF·DOCX 내보내기, Cloud LLM 자동 전환","textChars":30,"textLines":1,"bbox":[310,395,820,42]}
+{"kind":"shape","id":"sh/jep0bqxg","slide":8,"bbox":[92,475,170,58]}
+{"kind":"textbox","id":"sh/idgjilwv","slide":8,"text":"Won’t","textPreview":"Won’t","textChars":5,"textLines":1,"bbox":[112,490,130,28]}
+{"kind":"textbox","id":"sh/5grid0fm","slide":8,"text":"다중 사용자 공동 편집, 기업 내부 Legacy DB 직접 연동","textPreview":"다중 사용자 공동 편집, 기업 내부 Legacy DB 직접 연동","textChars":35,"textLines":1,"bbox":[310,485,820,42]}
+{"kind":"notes","id":"nt/kzwij0","slide":8,"text":""}
+{"kind":"slide","id":"sl/c1rjf6","slide":9,"title":"USER STORY","textShapes":7}
+{"kind":"textbox","id":"sh/ilwr2t0r","slide":9,"text":"USER STORY","textPreview":"USER STORY","textChars":10,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/5o7qd8j2","slide":9,"text":"사용자 요구사항은 인수 조건까지 정의합니다","textPreview":"사용자 요구사항은 인수 조건까지 정의합니다","textChars":23,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/kne943ix","slide":9,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/7apsfy18","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/69gr6t0n","slide":9,"bbox":[72,205,1136,180]}
+{"kind":"textbox","id":"sh/tc7ah8je","slide":9,"text":"User Story","textPreview":"User Story","textChars":10,"textLines":1,"bbox":[104,235,220,34]}
+{"kind":"textbox","id":"sh/sby983it","slide":9,"text":"서비스 기획자는 아이디어를 입력해 시장 분석부터 PRD까지 연결된 기획 초안을 빠르게 얻고 싶다.","textPreview":"서비스 기획자는 아이디어를 입력해 시장 분석부터 PRD까지 연결된 기획 초안을 빠르게 얻고 싶다.","textChars":54,"textLines":1,"bbox":[104,287,1040,52]}
+{"kind":"shape","id":"sh/fepsji1k","slide":9,"bbox":[72,430,1136,160]}
+{"kind":"textbox","id":"sh/udgrad0z","slide":9,"text":"Given–When–Then","textPreview":"Given–When–Then","textChars":15,"textLines":1,"bbox":[104,458,310,30]}
+{"kind":"textbox","id":"sh/ofqhova1","slide":9,"text":"Given 아이디어 입력  /  When 기획서 생성 클릭  /  Then 결과 탭 표시·Markdown 저장·시간 로그 기록","textPreview":"Given 아이디어 입력  /  When 기획서 생성 클릭  /  Then 결과 탭 표시·Markdown 저장·시간 로그 기록","textChars":70,"textLines":1,"bbox":[104,510,1040,38]}
+{"kind":"notes","id":"nt/c1rjf6","slide":9,"text":""}
+{"kind":"slide","id":"sl/nvxxbz","slide":10,"title":"TIME LOG","textShapes":13}
+{"kind":"textbox","id":"sh/6tgrqp0n","slide":10,"text":"TIME LOG","textPreview":"TIME LOG","textChars":8,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/tw7a14zy","slide":10,"text":"생성 시간은 JSON 로그로 남겨 비교할 수 있습니다","textPreview":"생성 시간은 JSON 로그로 남겨 비교할 수 있습니다","textChars":29,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/8vy9szid","slide":10,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/vy9s3eh4","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/ux0ru90j","slide":10,"bbox":[72,205,540,330]}
+{"kind":"textbox","id":"sh/h0ra5oza","slide":10,"text":"{\n  \"started_at\": \"…\",\n  \"finished_at\": \"…\",\n  \"elapsed_seconds\": …,\n  \"mode\": \"FAST\",\n  \"task_elapsed_seconds\": { … }\n}","textPreview":"{ |   \"started_at\": \"…\", |   \"finished_at\": \"…\", |   \"elapsed_seconds\": …, |   \"mode\": \"FAST\", |   \"task_elapsed_seconds\": { … } | }","textChars":120,"textLines":7,"bbox":[110,246,450,240]}
+{"kind":"textbox","id":"sh/gzi9wjip","slide":10,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,230,20,28]}
+{"kind":"textbox","id":"sh/3m9s7eh0","slide":10,"text":"전체 생성 시간","textPreview":"전체 생성 시간","textChars":8,"textLines":1,"bbox":[718,230,422,44]}
+{"kind":"textbox","id":"sh/il0ryt0f","slide":10,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,288,20,28]}
+{"kind":"textbox","id":"sh/4r65gny1","slide":10,"text":"FAST·정밀 모드 구분","textPreview":"FAST·정밀 모드 구분","textChars":13,"textLines":1,"bbox":[718,288,422,44]}
+{"kind":"textbox","id":"sh/5sf69sfm","slide":10,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,346,20,28]}
+{"kind":"textbox","id":"sh/ip4nedgb","slide":10,"text":"각 에이전트별 실행 시간","textPreview":"각 에이전트별 실행 시간","textChars":13,"textLines":1,"bbox":[718,346,422,44]}
+{"kind":"textbox","id":"sh/3qxo7ixw","slide":10,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,404,20,28]}
+{"kind":"textbox","id":"sh/sv65k7yd","slide":10,"text":"PRD 성능 목표 검증용 실측 데이터","textPreview":"PRD 성능 목표 검증용 실측 데이터","textChars":20,"textLines":1,"bbox":[718,404,422,44]}
+{"kind":"textbox","id":"sh/dwf6dsfy","slide":10,"text":"병렬 작업의 개별 시간 합계는 전체 대기 시간보다 클 수 있습니다.","textPreview":"병렬 작업의 개별 시간 합계는 전체 대기 시간보다 클 수 있습니다.","textChars":37,"textLines":1,"bbox":[690,510,430,46]}
+{"kind":"notes","id":"nt/nvxxbz","slide":10,"text":""}
+{"kind":"slide","id":"sl/tlqvqd","slide":11,"title":"DEMO","textShapes":8}
+{"kind":"textbox","id":"sh/cjmtwb6t","slide":11,"text":"DEMO","textPreview":"DEMO","textChars":4,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/bids3658","slide":11,"text":"시연은 웹 화면과 로그 파일로 구성합니다","textPreview":"시연은 웹 화면과 로그 파일로 구성합니다","textChars":22,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/qh4bu1on","slide":11,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/pgva1wn2","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/ofm9sr6h","slide":11,"bbox":[90,275,230,115]}
+{"kind":"textbox","id":"sh/3edszm5w","slide":11,"text":"1. 아이디어 입력","textPreview":"1. 아이디어 입력","textChars":10,"textLines":1,"bbox":[108,299,194,75]}
+{"kind":"shape","id":"sh/2dkrqhor","slide":11,"bbox":[368,275,230,115]}
+{"kind":"textbox","id":"sh/9cfad0nm","slide":11,"text":"2. FAST 모드 선택","textPreview":"2. FAST 모드 선택","textChars":13,"textLines":1,"bbox":[386,299,194,75]}
+{"kind":"shape","id":"sh/8b6t4v61","slide":11,"bbox":[646,275,230,115]}
+{"kind":"textbox","id":"sh/yl8red4z","slide":11,"text":"3. 결과 탭 확인","textPreview":"3. 결과 탭 확인","textChars":10,"textLines":1,"bbox":[664,299,194,75]}
+{"kind":"shape","id":"sh/zmh8nil4","slide":11,"bbox":[924,275,230,115]}
+{"kind":"textbox","id":"sh/07q9gnmp","slide":11,"text":"4. 생성 시간·JSON 로그 확인","textPreview":"4. 생성 시간·JSON 로그 확인","textChars":19,"textLines":1,"bbox":[942,299,194,75]}
+{"kind":"textbox","id":"sh/l8zaps3a","slide":11,"text":"시연 영상에서는 개인키, 토큰, 서버 주소·포트를 노출하지 않습니다.","textPreview":"시연 영상에서는 개인키, 토큰, 서버 주소·포트를 노출하지 않습니다.","textChars":38,"textLines":1,"bbox":[72,485,1060,36]}
+{"kind":"notes","id":"nt/tlqvqd","slide":11,"text":""}
+{"kind":"slide","id":"sl/pz4a0o","slide":12,"title":"IMPLEMENTATION","textShapes":11}
+{"kind":"textbox","id":"sh/6hczu1wr","slide":12,"text":"IMPLEMENTATION","textPreview":"IMPLEMENTATION","textChars":14,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/tk3i5gfi","slide":12,"text":"기획 품질과 화면 경험을 함께 개선했습니다","textPreview":"기획 품질과 화면 경험을 함께 개선했습니다","textChars":23,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/8juhwbex","slide":12,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/vm5076x8","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"textbox","id":"sh/ulczylwn","slide":12,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,200,20,28]}
+{"kind":"textbox","id":"sh/honi9gve","slide":12,"text":"지원되지 않는 context_window_size 파라미터 제거","textPreview":"지원되지 않는 context_window_size 파라미터 제거","textChars":35,"textLines":1,"bbox":[120,200,1012,44]}
+{"kind":"textbox","id":"sh/gneh0bet","slide":12,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,278,20,28]}
+{"kind":"textbox","id":"sh/3q50bqdk","slide":12,"text":"한국어·한국인 페르소나 제약과 결과 정제 규칙 추가","textPreview":"한국어·한국인 페르소나 제약과 결과 정제 규칙 추가","textChars":28,"textLines":1,"bbox":[120,278,1012,44]}
+{"kind":"textbox","id":"sh/ipwz2lwz","slide":12,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,356,20,28]}
+{"kind":"textbox","id":"sh/cjax8r2t","slide":12,"text":"PESTEL·Porter·SWOT·TAM/SAM/SOM 산출물 프롬프트 보강","textPreview":"PESTEL·Porter·SWOT·TAM/SAM/SOM 산출물 프롬프트 보강","textChars":42,"textLines":1,"bbox":[120,356,1012,44]}
+{"kind":"textbox","id":"sh/x4je1wje","slide":12,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,434,20,28]}
+{"kind":"textbox","id":"sh/ahsf6hk3","slide":12,"text":"코드 블록·양식 안내문 제거, 결과 화면 여백 축소, 실행 시간 기록 추가","textPreview":"코드 블록·양식 안내문 제거, 결과 화면 여백 축소, 실행 시간 기록 추가","textChars":41,"textLines":1,"bbox":[120,434,1012,44]}
+{"kind":"notes","id":"nt/pz4a0o","slide":12,"text":""}
+{"kind":"slide","id":"sl/i3bx22","slide":13,"title":"LIMITATION","textShapes":9}
+{"kind":"textbox","id":"sh/orqhwbi9","slide":13,"text":"LIMITATION","textPreview":"LIMITATION","textChars":10,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/nqh036ho","slide":13,"text":"생성 결과는 검증 과정을 거쳐야 합니다","textPreview":"생성 결과는 검증 과정을 거쳐야 합니다","textChars":21,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/mpozu10j","slide":13,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/xwzi9gz6","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"textbox","id":"sh/wvq10bil","slide":13,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,220,20,28]}
+{"kind":"textbox","id":"sh/buh07qh0","slide":13,"text":"모델이 생성한 시장 수치와 출처는 별도 검증이 필요합니다.","textPreview":"모델이 생성한 시장 수치와 출처는 별도 검증이 필요합니다.","textChars":32,"textLines":1,"bbox":[120,220,1012,44]}
+{"kind":"textbox","id":"sh/at8zyl0f","slide":13,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,306,20,28]}
+{"kind":"textbox","id":"sh/d0fixwzm","slide":13,"text":"NPU의 토큰 생성 속도와 전체 문서 생성 시간은 서로 다를 수 있습니다.","textPreview":"NPU의 토큰 생성 속도와 전체 문서 생성 시간은 서로 다를 수 있습니다.","textChars":41,"textLines":1,"bbox":[120,306,1012,44]}
+{"kind":"textbox","id":"sh/cz6hori1","slide":13,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[92,392,20,28]}
+{"kind":"textbox","id":"sh/ydwn6d8f","slide":13,"text":"Cloud 자동 전환과 PDF·DOCX 다운로드는 PRD의 후속 개발 범위입니다.","textPreview":"Cloud 자동 전환과 PDF·DOCX 다운로드는 PRD의 후속 개발 범위입니다.","textChars":45,"textLines":1,"bbox":[120,392,1012,44]}
+{"kind":"notes","id":"nt/i3bx22","slide":13,"text":""}
+{"kind":"slide","id":"sl/17co61","slide":14,"title":"NEXT STEP","textShapes":6}
+{"kind":"textbox","id":"sh/n210bq1o","slide":14,"text":"NEXT STEP","textPreview":"NEXT STEP","textChars":9,"textLines":1,"bbox":[72,38,600,22]}
+{"kind":"textbox","id":"sh/o3uh4vi9","slide":14,"text":"성능 측정과 신뢰성 검증을 계속 고도화합니다","textPreview":"성능 측정과 신뢰성 검증을 계속 고도화합니다","textChars":24,"textLines":1,"bbox":[72,76,1120,56]}
+{"kind":"shape","id":"sh/9o3id0je","slide":14,"bbox":[72,146,96,4]}
+{"kind":"textbox","id":"sh/exszyl0r","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1154,650,54,24]}
+{"kind":"shape","id":"sh/zy1g7q1c","slide":14,"bbox":[72,250,305,145]}
+{"kind":"textbox","id":"sh/0zah0vix","slide":14,"text":"실행 시간 반복 측정\nFAST vs 정밀 비교","textPreview":"실행 시간 반복 측정 | FAST vs 정밀 비교","textChars":25,"textLines":2,"bbox":[90,274,269,105]}
+{"kind":"shape","id":"sh/10jy90ji","slide":14,"bbox":[487,250,305,145]}
+{"kind":"textbox","id":"sh/ytcza50b","slide":14,"text":"KOSIS·검색 RAG 연동\n출처 검증 강화","textPreview":"KOSIS·검색 RAG 연동 | 출처 검증 강화","textChars":24,"textLines":2,"bbox":[505,274,269,105]}
+{"kind":"shape","id":"sh/ju50ja1w","slide":14,"bbox":[902,250,305,145]}
+{"kind":"textbox","id":"sh/za9krmxs","slide":14,"text":"PDF·DOCX·Figma 연동\nEnterprise 모델 고도화","textPreview":"PDF·DOCX·Figma 연동 | Enterprise 모델 고도화","textChars":35,"textLines":2,"bbox":[920,274,269,105]}
+{"kind":"notes","id":"nt/17co61","slide":14,"text":""}
+{"kind":"slide","id":"sl/6rteju","slide":15,"title":"Furiosa NPU POD로","textShapes":3}
+{"kind":"textbox","id":"sh/0vatofu1","slide":15,"text":"Furiosa NPU POD로\n기획 자동화 흐름을 연결했습니다","textPreview":"Furiosa NPU POD로 | 기획 자동화 흐름을 연결했습니다","textChars":34,"textLines":2,"bbox":[72,160,1040,142]}
+{"kind":"textbox","id":"sh/zu1cfadg","slide":15,"text":"멀티 에이전트 · 병렬 분석 · FAST 모드 · 실행 시간 로그","textPreview":"멀티 에이전트 · 병렬 분석 · FAST 모드 · 실행 시간 로그","textChars":36,"textLines":1,"bbox":[76,350,900,36]}
+{"kind":"textbox","id":"sh/ytsbm5cv","slide":15,"text":"박성휘팀","textPreview":"박성휘팀","textChars":4,"textLines":1,"bbox":[76,540,400,30]}
+{"kind":"notes","id":"nt/6rteju","slide":15,"text":""}

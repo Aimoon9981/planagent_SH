@@ -4,6 +4,8 @@ import json
 
 from main import compose_final_document
 from app.translation import contains_chinese, contains_forbidden_script, clean_generated_markdown
+from app.llm_provider import ProviderConfigurationError, select_llm_provider
+from app.pipeline_mode import choose_pipeline_mode
 
 
 PROJECT_ROOT = Path(__file__).parents[1]
@@ -76,7 +78,8 @@ def test_pod_runtime_uses_local_server_without_api_key(monkeypatch) -> None:
     monkeypatch.setenv("FURIOSA_RUNTIME", "pod")
     monkeypatch.delenv("FURIOSA_BASE_URL", raising=False)
     monkeypatch.delenv("PLANAGENT_MODEL", raising=False)
-    monkeypatch.delenv("FURIOSA_API_KEY", raising=False)
+    # .env 파일의 실제 키가 테스트 환경으로 다시 로드되지 않도록 POD 기본값을 명시한다.
+    monkeypatch.setenv("FURIOSA_API_KEY", "EMPTY")
     pod_config = importlib.reload(config)
 
     assert pod_config.settings.furiosa_runtime == "pod"
@@ -90,7 +93,8 @@ def test_api_runtime_still_requires_api_key(monkeypatch) -> None:
     import app.config as config
 
     monkeypatch.setenv("FURIOSA_RUNTIME", "api")
-    monkeypatch.delenv("FURIOSA_API_KEY", raising=False)
+    # .env 파일의 실제 키가 테스트 환경으로 다시 로드되지 않도록 빈 값을 명시한다.
+    monkeypatch.setenv("FURIOSA_API_KEY", "")
     api_config = importlib.reload(config)
 
     try:
@@ -105,6 +109,179 @@ def test_pod_models_url_uses_openai_v1_path() -> None:
     from app.furiosa_pod import pod_models_url
 
     assert pod_models_url("http://127.0.0.1:8000/v1") == "http://127.0.0.1:8000/v1/models"
+
+
+def test_select_llm_provider_uses_furiosa_cloud_when_pod_is_unavailable() -> None:
+    settings = type(
+        "Settings",
+        (),
+        {
+            "furiosa_runtime": "pod",
+            "furiosa_base_url": "http://127.0.0.1:8000/v1",
+            "planagent_model": "EMPTY",
+            "furiosa_api_key": "EMPTY",
+            "furiosa_cloud_base_url": "https://endpoint.access.furiosa.dev/v1",
+            "furiosa_cloud_model": "openai/furiosa-ai/Qwen3-32B-FP8",
+            "furiosa_cloud_api_key": "furiosa-key",
+            "openai_base_url": "https://api.openai.com/v1",
+            "openai_model": "openai/gpt-5.6-luna",
+            "openai_api_key": "openai-key",
+            "max_tokens": 4096,
+        },
+    )()
+
+    provider = select_llm_provider(settings, is_available=lambda _url, _key: _url.startswith("https://endpoint"))
+
+    assert provider.name == "Furiosa Cloud"
+    assert provider.model == "openai/furiosa-ai/Qwen3-32B-FP8"
+
+
+def test_select_llm_provider_reuses_existing_furiosa_key_for_cloud_fallback() -> None:
+    settings = type(
+        "Settings",
+        (),
+        {
+            "furiosa_runtime": "pod",
+            "furiosa_base_url": "http://127.0.0.1:8000/v1",
+            "planagent_model": "EMPTY",
+            "furiosa_api_key": "existing-furiosa-key",
+            "furiosa_cloud_base_url": "https://endpoint.access.furiosa.dev/v1",
+            "furiosa_cloud_model": "openai/furiosa-ai/Qwen3-32B-FP8",
+            "furiosa_cloud_api_key": "",
+            "openai_base_url": "https://api.openai.com/v1",
+            "openai_model": "openai/gpt-5.6-luna",
+            "openai_api_key": "",
+            "max_tokens": 4096,
+        },
+    )()
+
+    provider = select_llm_provider(
+        settings,
+        is_available=lambda url, _key: url == "https://endpoint.access.furiosa.dev/v1",
+    )
+
+    assert provider.name == "Furiosa Cloud"
+    assert provider.api_key == "existing-furiosa-key"
+
+
+def test_select_llm_provider_uses_openai_when_pod_and_furiosa_cloud_are_unavailable() -> None:
+    settings = type(
+        "Settings",
+        (),
+        {
+            "furiosa_runtime": "pod",
+            "furiosa_base_url": "http://127.0.0.1:8000/v1",
+            "planagent_model": "EMPTY",
+            "furiosa_api_key": "EMPTY",
+            "furiosa_cloud_base_url": "https://endpoint.access.furiosa.dev/v1",
+            "furiosa_cloud_model": "openai/furiosa-ai/Qwen3-32B-FP8",
+            "furiosa_cloud_api_key": "furiosa-key",
+            "openai_base_url": "https://api.openai.com/v1",
+            "openai_model": "openai/gpt-5.6-luna",
+            "openai_api_key": "openai-key",
+            "max_tokens": 4096,
+        },
+    )()
+
+    provider = select_llm_provider(
+        settings,
+        is_available=lambda url, _key: url == "https://api.openai.com/v1",
+    )
+
+    assert provider.name == "OpenAI Cloud"
+    assert provider.model == "openai/gpt-5.6-luna"
+
+
+def test_select_llm_provider_explains_when_no_fallback_is_configured() -> None:
+    settings = type(
+        "Settings",
+        (),
+        {
+            "furiosa_runtime": "pod",
+            "furiosa_base_url": "http://127.0.0.1:8000/v1",
+            "planagent_model": "EMPTY",
+            "furiosa_api_key": "EMPTY",
+            "furiosa_cloud_base_url": "https://endpoint.access.furiosa.dev/v1",
+            "furiosa_cloud_model": "openai/furiosa-ai/Qwen3-32B-FP8",
+            "furiosa_cloud_api_key": "",
+            "openai_base_url": "https://api.openai.com/v1",
+            "openai_model": "openai/gpt-5.6-luna",
+            "openai_api_key": "",
+            "max_tokens": 4096,
+        },
+    )()
+
+    try:
+        select_llm_provider(settings, is_available=lambda _url, _key: False)
+    except ProviderConfigurationError as error:
+        assert "OPENAI_API_KEY" in str(error)
+    else:
+        raise AssertionError("사용 가능한 Cloud LLM이 없으면 설정 오류가 발생해야 합니다.")
+
+
+def test_presentation_mode_uses_shorter_outputs_and_skips_search_and_critic() -> None:
+    mode = choose_pipeline_mode(fast_mode=False, presentation_mode=True)
+
+    assert mode.name == "발표 초고속"
+    assert mode.include_critic is False
+    assert mode.use_search is False
+    assert mode.token_limits == (400, 350, 350, 800)
+    assert mode.max_translation_attempts == 1
+
+
+def test_compact_modes_each_request_one_complete_document() -> None:
+    market_mode = choose_pipeline_mode(
+        fast_mode=False, presentation_mode=False, compact_mode="market"
+    )
+    prd_mode = choose_pipeline_mode(
+        fast_mode=False, presentation_mode=False, compact_mode="prd"
+    )
+
+    assert market_mode.name == "시장 초고속"
+    assert market_mode.output_kind == "market"
+    assert market_mode.expected_outputs == 1
+    assert prd_mode.name == "PRD 초고속"
+    assert prd_mode.output_kind == "prd"
+    assert prd_mode.expected_outputs == 1
+
+
+def test_market_task_requires_pestel_based_swot_and_ui_names_it() -> None:
+    tasks_source = (PROJECT_ROOT / "app/tasks.py").read_text(encoding="utf-8")
+    streamlit_source = (PROJECT_ROOT / "streamlit_app.py").read_text(encoding="utf-8")
+
+    assert "SWOT 2×2" in tasks_source
+    assert "PESTEL 근거" in tasks_source
+    assert '"PESTEL · SWOT"' in streamlit_source
+
+
+def test_streamlit_explains_mode_timings_and_waiting_value() -> None:
+    streamlit_source = (PROJECT_ROOT / "streamlit_app.py").read_text(encoding="utf-8")
+
+    assert "시장 초고속 · 약 1분" in streamlit_source
+    assert "PRD 초고속 · 약 1분" in streamlit_source
+    assert "FAST 전체 · 약 2~3분" in streamlit_source
+    assert "정밀 · 약 4~6분" in streamlit_source
+    assert "왜 시간이 걸리나요?" in streamlit_source
+    assert "PlanAgent를 이용하면 좋은 이유" in streamlit_source
+
+
+def test_streamlit_waiting_guide_explains_new_modes_and_outputs() -> None:
+    streamlit_source = (PROJECT_ROOT / "streamlit_app.py").read_text(encoding="utf-8")
+
+    assert "시장 초고속" in streamlit_source
+    assert "PRD 초고속" in streamlit_source
+    assert "FAST 전체" in streamlit_source
+    assert "정밀" in streamlit_source
+    assert "Lean Canvas" in streamlit_source
+    assert "Given-When-Then" in streamlit_source
+
+
+def test_streamlit_waiting_guide_separates_titles_from_descriptions() -> None:
+    streamlit_source = (PROJECT_ROOT / "streamlit_app.py").read_text(encoding="utf-8")
+
+    assert "<h4>PlanAgent는 무엇을 해주나요?</h4>" in streamlit_source
+    assert "<h4>왜 시간이 걸리나요?</h4>" in streamlit_source
+    assert "<h4>PlanAgent를 이용하면 좋은 이유</h4>" in streamlit_source
 
 
 def test_streamlit_result_uses_plain_document_layout_without_empty_cards() -> None:
@@ -139,18 +316,19 @@ def test_task_pipeline_runs_strategy_and_ux_in_parallel_and_skips_critic_in_fast
 
     assert "fast_mode: bool = False" in tasks_source
     assert tasks_source.count("async_execution=True") == 2
-    assert "return tasks[:-1] if fast_mode else tasks" in tasks_source
-    assert tasks_source.count("{600 if fast_mode else 1000}") == 2
+    assert "return tasks if mode.include_critic else tasks[:-1]" in tasks_source
+    assert "strategy_limit" in tasks_source
+    assert "ux_limit" in tasks_source
     assert "fast_mode: bool = False" in crew_source
-    assert "max_tokens=1500 if fast_mode else None" in crew_source
+    assert "max_tokens=mode.agent_max_tokens" in crew_source
 
 
 def test_streamlit_exposes_fast_mode_and_accepts_four_fast_outputs() -> None:
     streamlit_source = (PROJECT_ROOT / "streamlit_app.py").read_text(encoding="utf-8")
 
-    assert 'st.toggle("FAST 모드"' in streamlit_source
-    assert "build_crew(prompt, fast_mode=fast_mode)" in streamlit_source
-    assert "minimum_outputs = 4" in streamlit_source
+    assert 'st.radio(' in streamlit_source
+    assert '"FAST 전체"' in streamlit_source
+    assert "mode.expected_outputs" in streamlit_source
 
 
 def test_korean_policy_rejects_reused_foreign_persona_templates() -> None:

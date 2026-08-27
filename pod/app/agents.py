@@ -64,14 +64,28 @@ llm = LLM(
 )
 
 
-def build_agents(max_tokens: int | None = None) -> dict[str, Agent]:
+def build_agents(
+    max_tokens: int | None = None,
+    *,
+    model: str | None = None,
+    base_url: str | None = None,
+    api_key: str | None = None,
+    use_search: bool = True,
+) -> dict[str, Agent]:
     agent_llm = llm
     if max_tokens is not None:
         agent_llm = LLM(
-            model=settings.planagent_model,
-            base_url=settings.furiosa_base_url,
-            api_key=settings.furiosa_api_key,
+            model=model or settings.planagent_model,
+            base_url=base_url or settings.furiosa_base_url,
+            api_key=api_key or settings.furiosa_api_key,
             max_tokens=max_tokens,
+        )
+    elif model is not None and base_url is not None and api_key is not None:
+        agent_llm = LLM(
+            model=model,
+            base_url=base_url,
+            api_key=api_key,
+            max_tokens=settings.max_tokens,
         )
 
     # SerperDevTool 환경 변수 직접 주입 (키 인식 에러 방지)
@@ -79,7 +93,7 @@ def build_agents(max_tokens: int | None = None) -> dict[str, Agent]:
         os.environ["SERPER_API_KEY"] = settings.serper_api_key
 
     search_tool = None
-    if settings.serper_api_key and SerperDevTool is not None:
+    if use_search and settings.serper_api_key and SerperDevTool is not None:
         search_tool = SerperDevTool()
 
     market_agent = {

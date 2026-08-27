@@ -59,13 +59,15 @@ def _call_llm(llm: Any, text: str) -> str:
     return str(getattr(response, "raw", response)).strip()
 
 
-def translate_if_needed(text: str, llm: Any) -> str:
+def translate_if_needed(text: str, llm: Any, max_attempts: int = 2) -> str:
+    if max_attempts < 1:
+        raise ValueError("max_attempts는 1 이상이어야 합니다.")
     if not contains_forbidden_script(text):
         return clean_generated_markdown(text)
 
     try:
         translated_text = _call_llm(llm, text)
-        if contains_forbidden_script(translated_text):
+        if max_attempts > 1 and contains_forbidden_script(translated_text):
             translated_text = _call_llm(llm, translated_text)
         return clean_generated_markdown(translated_text)
     except Exception as error:

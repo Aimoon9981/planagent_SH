@@ -1,0 +1,18 @@
+flowchart LR
+    DEV[로컬 개발 환경<br/>VS Code / Git Bash] --> UI[Streamlit 웹 화면]
+    UI --> TUNNEL[SSH 터널]
+    TUNNEL --> POD[Furiosa NPU POD]
+    POD --> LLM[Qwen3-8B 추론 서버]
+
+    UI --> MARKET[Market Agent]
+    MARKET --> STRATEGY[Strategy Agent]
+    MARKET --> UX[UX Agent]
+    STRATEGY --> PRODUCT[Product Agent]
+    UX --> PRODUCT
+    PRODUCT --> CRITIC[Critic Agent<br/>정밀 모드]
+
+    PRODUCT --> OUTPUT[Markdown 결과 및 JSON 시간 로그]
+    CRITIC --> OUTPUT
+
+    classDef parallel fill:#e8f4ff,stroke:#2676b8,color:#111;
+    class STRATEGY,UX parallel;

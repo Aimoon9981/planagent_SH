@@ -27,6 +27,14 @@ class Settings:
         "FURIOSA_API_KEY",
         "EMPTY" if os.getenv("FURIOSA_RUNTIME", "api").strip().lower() == "pod" else "",
     )
+    furiosa_cloud_base_url: str = os.getenv("FURIOSA_CLOUD_BASE_URL", FURIOSA_API_BASE_URL)
+    furiosa_cloud_model: str = os.getenv(
+        "FURIOSA_CLOUD_MODEL", "openai/furiosa-ai/Qwen3-32B-FP8"
+    )
+    furiosa_cloud_api_key: str = os.getenv("FURIOSA_CLOUD_API_KEY", "")
+    openai_base_url: str = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    openai_model: str = os.getenv("OPENAI_MODEL", "openai/gpt-5.6-luna")
+    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
     max_tokens: int = int(os.getenv("PLANAGENT_MAX_TOKENS", "4096"))
     serper_api_key: str = os.getenv("SERPER_API_KEY", "")
     topic: str = os.getenv("PLANAGENT_TOPIC", "AI 기반 쇼핑 추천 앱")

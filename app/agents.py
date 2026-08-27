@@ -27,7 +27,9 @@ STRICT_KOREAN_PROMPT = (
     "Do NOT output Chinese characters (한자) or Chinese words under any circumstances.\n"
     "모든 답변과 분석 내용은 절대로 중국어나 다른 외국어를 쓰지 말고 오직 한글로만 작성해야 합니다.\n"
     "서비스 아이디어의 범위를 벗어난 외부 시스템이나 제품을 임의로 만들지 마십시오.\n"
-    "지정된 기획서 형식과 순서를 지키고 완성된 마크다운으로 출력하십시오."
+    "지정된 기획서 형식과 순서를 지키고 완성된 마크다운으로 출력하십시오.\n"
+    "코드 펜스(```markdown), Python 예시 코드, 원본 양식의 대괄호 안내문([작성하세요] 등)을 출력하지 마십시오. "
+    "양식의 빈칸은 서비스 주제에 맞는 실제 내용으로 채우십시오."
 )
 
 MARKET_SYSTEM_PROMPT = (

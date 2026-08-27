@@ -4,6 +4,9 @@ import re
 
 CHINESE_CHARACTER_PATTERN = re.compile(r"[\u4e00-\u9fff]")
 FORBIDDEN_SCRIPT_PATTERN = re.compile(r"[\u4e00-\u9fff\u0600-\u06ff\u0400-\u04ff]")
+PLACEHOLDER_PATTERN = re.compile(
+    r"\[[^\]\n]*(?:작성하세요|작성|명칭|핵심 요인|요인|조치|상황|현상|수치|계획|방향|범위|근거|설명)[^\]\n]*\]"
+)
 
 
 def contains_chinese(text: str) -> bool:
@@ -12,6 +15,25 @@ def contains_chinese(text: str) -> bool:
 
 def contains_forbidden_script(text: str) -> bool:
     return bool(FORBIDDEN_SCRIPT_PATTERN.search(text))
+
+
+def clean_generated_markdown(text: str) -> str:
+    """모델이 문서 주위에 붙인 코드 펜스와 양식 안내문을 제거한다."""
+    cleaned = str(text).strip().replace("\r\n", "\n")
+    fenced = re.fullmatch(r"```(?:markdown|md)?\s*\n?(.*?)\n?```", cleaned, re.IGNORECASE | re.DOTALL)
+    if fenced:
+        cleaned = fenced.group(1).strip()
+
+    lines: list[str] = []
+    for line in cleaned.splitlines():
+        if PLACEHOLDER_PATTERN.fullmatch(line.strip()):
+            continue
+        had_placeholder = bool(PLACEHOLDER_PATTERN.search(line))
+        line = PLACEHOLDER_PATTERN.sub("", line)
+        if had_placeholder and line.lstrip().startswith("#"):
+            line = re.sub(r"\s*:\s*$", "", line)
+        lines.append(line.rstrip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def _call_llm(llm: Any, text: str) -> str:
@@ -35,13 +57,13 @@ def _call_llm(llm: Any, text: str) -> str:
 
 def translate_if_needed(text: str, llm: Any) -> str:
     if not contains_forbidden_script(text):
-        return text
+        return clean_generated_markdown(text)
 
     try:
         translated_text = _call_llm(llm, text)
         if contains_forbidden_script(translated_text):
             translated_text = _call_llm(llm, translated_text)
-        return translated_text
+        return clean_generated_markdown(translated_text)
     except Exception as error:
         print(f"번역 중 오류 발생: {error}")
         return text

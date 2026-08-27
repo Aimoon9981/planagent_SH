@@ -8,7 +8,6 @@ from app.logging_utils import (
     collect_task_elapsed_seconds,
     save_execution_log as persist_execution_log,
 )
-from app.furiosa_pod import ensure_pod_server
 
 
 def parse_args() -> argparse.Namespace:
@@ -80,18 +79,14 @@ def compose_final_document(topic: str, task_outputs: list[object]) -> str:
 
 
 def main() -> None:
-    from app.agents import llm
     from app.crew import build_crew
+    from app.llm_provider import select_llm_provider
 
     args = parse_args()
     user_topic = get_topic(args.topic)
 
-    try:
-        settings.validate_furiosa_credentials()
-    except ValueError as error:
-        raise SystemExit(f"설정 오류: {error}") from error
-    if settings.furiosa_runtime == "pod":
-        ensure_pod_server(settings.furiosa_base_url)
+    provider = select_llm_provider(settings)
+    print(f"LLM 연결: {provider.name}")
 
     # 1. 프롬프트 제약 조건 설정
     korean_strictly_prompt = (
@@ -113,11 +108,11 @@ def main() -> None:
 
     # 2. Crew 실행
     started_at = datetime.now()
-    crew = build_crew(korean_strictly_prompt)
+    crew = build_crew(korean_strictly_prompt, provider=provider)
     result = crew.kickoff()
     task_outputs = list(getattr(result, "tasks_output", []))
     task_outputs = [
-        translate_if_needed(get_task_output(task_output), llm)
+        translate_if_needed(get_task_output(task_output), provider.llm)
         for task_output in task_outputs
     ]
     result_text = compose_final_document(user_topic, task_outputs)

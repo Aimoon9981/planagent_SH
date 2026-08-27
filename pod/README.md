@@ -56,3 +56,8 @@ FURIOSA_BASE_URL=http://POD의주소:8000/v1
 ```
 
 이 경우 POD의 8000번 포트가 외부에 열려 있거나 포트 포워딩이 설정되어 있어야 합니다.
+
+## 발표용 Cloud 자동 전환
+
+POD 서버에 연결하지 못하면 `FURIOSA_CLOUD_API_KEY` 또는 기존 `FURIOSA_API_KEY`가 설정된 Furiosa Cloud를 먼저 사용합니다.
+Furiosa Cloud도 사용할 수 없으면 `OPENAI_API_KEY`가 설정된 OpenAI API를 사용합니다. ChatGPT 웹의 무료 계정은 외부 API 키를 제공하지 않으므로, OpenAI 전환에는 별도의 API 키와 사용 가능 크레딧이 필요합니다.
